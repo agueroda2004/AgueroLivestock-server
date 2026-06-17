@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User { 
+  id          String   @id @default(uuid())
+  name        String
+  email       String   @unique
+  password    String
+  role        Role     @default(USER)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+} 
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Gender {
+  FEMALE
+  MALE
+}
+
+enum CattleMovementType {
+  PURCHASED
+  MOVED
+  SOLD
+  DIED
+  TRANSFERRED
+}
+
+model Land {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  isRented    Boolean  @default(false)
+  active      Boolean  @default(true)
+  ubication   String
+
+  Cattles          Cattle[]
+  movementsFrom    CattleMovement[] @relation("CattleMovementFromLand")
+  movementsTo      CattleMovement[] @relation("CattleMovementToLand")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Cattle {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  gender      Gender
+  landId      String
+  raceId      String
+  active      Boolean  @default(true)
+
+  land        Land     @relation(fields: [landId], references: [id])
+  race        Race     @relation(fields: [raceId], references: [id])
+  movements  CattleMovement[] @relation("CattleMovements")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Race {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  active      Boolean  @default(true)
+
+  Cattles      Cattle[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionCategory {
+  SALE
+  PURCHASE
+  SALARY
+  SUPPLY
+}
+
+model Transaction {
+  id          String   @id @default(uuid())
+  type        TransactionType
+  category    TransactionCategory
+  amount      Float
+  date        DateTime @default(now())
+  description String
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CattleMovement {
+  id          String             @id @default(uuid())
+  cattleId    String
+  type        CattleMovementType
+  fromLandId  String?
+  toLandId    String?
+  occurredAt  DateTime
+  notes       String?
+
+  cattle      Cattle             @relation("CattleMovements", fields: [cattleId], references: [id], onDelete: Cascade)
+  fromLand    Land?              @relation("CattleMovementFromLand", fields: [fromLandId], references: [id])
+  toLand      Land?              @relation("CattleMovementToLand", fields: [toLandId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([cattleId])
+  @@index([occurredAt])
+  @@index([type])
+}
