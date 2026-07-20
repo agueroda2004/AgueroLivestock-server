@@ -1,6 +1,6 @@
-# Aguero-Livestock · Backend Service
+# LivestockPro · Backend Service
 
-Backend service for the **Aguero-Livestock / LivestockPro** application. Built with Node.js, Express 5 and Prisma, it exposes a stateless JWT-based auth layer, a users module, a farms/races catalog, a livestock module with full movement tracking, a finance ledger, and a dashboard analytics module — all persisted against a relational MySQL/MariaDB instance and consumed by the front-end client located at `../client`.
+Backend service for the **LivestockPro** application. Built with Node.js, Express 5 and Prisma, it exposes a stateless JWT-based auth layer, a users module, a farms/races catalog, a livestock module with full movement tracking, a finance ledger, and a dashboard analytics module — all persisted against a relational MySQL/MariaDB instance and consumed by the front-end client located at `../client`.
 
 ## Tech Stack
 
