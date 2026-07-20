@@ -11,6 +11,7 @@
     "db:push": "prisma db push",
     "db:push:test": "dotenv -e .env.test -- prisma db push",
     "db:push:both": "pnpm db:push && pnpm db:push:test",
+    "db:schema:sql": "prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script",
     "seed": "tsx prisma/seed.ts"
   },
   "keywords": [],
