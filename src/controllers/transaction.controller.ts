@@ -105,8 +105,6 @@ export class TransactionController {
     if (req.query.dateTo) filters.dateTo = String(req.query.dateTo);
     if (req.query.search) filters.search = String(req.query.search);
 
-    console.log("Received filters:", filters);
-
     const transactions = await this._transactionService.getTransactions(
       Number(page),
       Number(limit),

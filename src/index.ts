@@ -35,9 +35,22 @@ app.use("/users", userRoutes(container.userService, container.authService));
 app.use("/auth", authRoute(container.authService));
 app.use("/lands", landRoutes(container.landService, container.authService));
 app.use("/races", raceRoutes(container.raceService, container.authService));
-app.use("/cattles", cattleRoutes(container.cattleService, container.cattleMovementService, container.authService));
-app.use("/transactions", transactionRoutes(container.transactionService, container.authService));
-app.use("/dashboard", dashboardRoutes(container.dashboardService, container.authService));
+app.use(
+  "/cattles",
+  cattleRoutes(
+    container.cattleService,
+    container.cattleMovementService,
+    container.authService,
+  ),
+);
+app.use(
+  "/transactions",
+  transactionRoutes(container.transactionService, container.authService),
+);
+app.use(
+  "/dashboard",
+  dashboardRoutes(container.dashboardService, container.authService),
+);
 
 app.use(errorHandler);
 
